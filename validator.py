@@ -28,3 +28,25 @@ def validate_order(order):
         "status": status,
         "total": round(quantity * price, 2),
     }
+
+
+def classify_order(total):
+    """Return 'large', 'medium' or 'small' for an order total."""
+    # biggest limit first, Python stops at the first True condition
+    if total >= 500:
+        return "large"
+    elif total >= 200:
+        return "medium"
+    else:
+        return "small"
+
+
+def summarize(valid_orders):
+    """Return (paid_revenue, status_counts) for a list of cleaned orders."""
+    paid_revenue = 0.0
+    status_counts = {}
+    for order in valid_orders:
+        if order["status"] == "paid":
+            paid_revenue = paid_revenue + order["total"]
+        status_counts[order["status"]] = status_counts.get(order["status"], 0) + 1
+    return round(paid_revenue, 2), status_counts
