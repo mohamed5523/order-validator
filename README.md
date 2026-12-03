@@ -55,4 +55,4 @@ Rejected orders:
 
 The first time I ran main.py it stopped with a traceback ending in `KeyError: 'price'`. Reading the traceback from the bottom up showed the exception type and the line `price = float(order["price"])` in validate_order, which failed on order B006 because it has no price key and main() only caught ValueError. I added a separate `except KeyError` clause that records "missing field 'price'" as the reason, and now all 10 orders are checked without a crash.
 
-I used an AI assistant (Claude) while building this project.
+I used Claude only to help me understand the KeyError traceback and to suggest boundary values for my checks.
